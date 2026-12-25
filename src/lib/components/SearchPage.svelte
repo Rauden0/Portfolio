@@ -22,11 +22,14 @@
 		if (browser && mounted) {
 			let searchParams = new URLSearchParams(window.location.search);
 
-			searchParams.set('q', search);
+			if (search) {
+				searchParams.set('q', search);
+			} else {
+				searchParams.delete('q');
+			}
 
-			const url = `${window.location.protocol}//${window.location.host}${
-				window.location.pathname
-			}?${searchParams.toString()}`;
+			const params = searchParams.toString();
+			const url = `${window.location.pathname}${params ? `?${params}` : ''}`;
 
 			const state = window.history.state;
 

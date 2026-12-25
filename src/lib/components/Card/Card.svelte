@@ -12,6 +12,8 @@
 	export let tiltDegree = 5;
 	export let classes: Array<string> = [];
 	export let href: undefined | string = undefined;
+	/** What the link is called, for screen readers. */
+	export let label: string | undefined = undefined;
 	export let bgImg: string | undefined = undefined;
 
 	$: computedColor = isHexColor(color) ? color : convertNamedToHexColor(color as NamedColor);
@@ -62,9 +64,7 @@
 </script>
 
 <!-- svelte-ignore a11y-no-static-element-interactions -->
-<svelte:element
-	this={href ? 'a' : 'div'}
-	{href}
+<div
 	bind:this={el}
 	on:mousemove={onHover}
 	class={`card text-inherit decoration-none inline-flex flex-col border-1px border-solid border-[var(--border)] rounded-15px duration relative ${classes.join(
@@ -72,9 +72,14 @@
 	)}`}
 >
 	<div class="card-bg-img flex-1 flex flex-col p-25px rounded-15px">
+		{#if href}
+			<!-- Lies over the card instead of wrapping it: cards contain links of their own, and a
+			     browser breaks a link inside a link apart when it reads the prerendered page. -->
+			<a {href} class="card-target" aria-label={label}></a>
+		{/if}
 		<slot />
 	</div>
-</svelte:element>
+</div>
 
 <style lang="scss">
 	.card {
@@ -93,6 +98,17 @@
 		background:
 			linear-gradient(90deg, var(--main) 0%, var(--main) 60%, var(--main-60) 100%),
 			no-repeat right 40% / 40% var(--bg-img);
+
+		&-target {
+			position: absolute;
+			inset: 0px;
+			border-radius: 15px;
+		}
+
+		& :global(a:not(.card-target)) {
+			position: relative;
+			z-index: 1;
+		}
 
 		&-bg-img {
 			&:hover {

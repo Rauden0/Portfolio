@@ -1,33 +1,28 @@
-<script lang="ts">
+<script lang="ts" context="module">
 	import { gfmHeadingId } from 'marked-gfm-heading-id';
-	import { mangle } from 'marked-mangle';
-	import Prism from 'prismjs';
-	import createSanitizer from 'dompurify';
 	import { marked } from 'marked';
+
+	marked.use(gfmHeadingId());
+	marked.use({ mangle: false });
+</script>
+
+<script lang="ts">
+	import Prism from 'prismjs';
 	import 'prismjs/components/prism-typescript';
 	import 'prismjs/themes/prism-tomorrow.css';
-	import { onMount } from 'svelte';
+	import { afterUpdate } from 'svelte';
 
 	let container: HTMLDivElement;
 
+	/** Markdown from src/lib/data only: it is rendered without sanitizing. */
 	export let content: string;
 
-	onMount(() => {
-		marked.use(gfmHeadingId());
-		marked.use(mangle());
+	$: html = marked.parse(content);
 
-		const sanitizer = createSanitizer(window);
-
-		if (window) {
-			const parsed = marked.parse(content);
-
-			// The container has no Svelte-managed children and the HTML is sanitized.
-			// eslint-disable-next-line svelte/no-dom-manipulating
-			container.innerHTML = sanitizer.sanitize(parsed);
-
-			Prism.highlightAllUnder(container);
-		}
-	});
+	afterUpdate(() => Prism.highlightAllUnder(container));
 </script>
 
-<div bind:this={container} class="markdown-container" />
+<div bind:this={container} class="markdown-container">
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html html}
+</div>

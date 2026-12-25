@@ -37,6 +37,7 @@
 								classes={['cursor-pointer decoration-none']}
 								tiltDegree={1}
 								href={`${base}/skills/${skill.slug}`}
+								label={skill.name}
 								bgImg={getAssetURL(skill.logo)}
 								color={skill.color}
 							>

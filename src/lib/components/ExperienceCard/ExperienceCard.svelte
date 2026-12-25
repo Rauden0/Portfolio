@@ -34,17 +34,18 @@
 	margin="0px 0px 20px 0px"
 	tiltDegree={2}
 	href={`${base}/experience/${experience.slug}`}
+	label={`${experience.name} @ ${experience.company}`}
 	color={experience.color}
 >
 	<div class="col md:flex-row items-start gap-5 md:gap-1">
 		<CardLogo src={getAssetURL(experience.logo)} alt={experience.company} size={55} />
 		<div class="col ml-0 md:ml-[20px] gap-3 w-full">
 			<div class="col">
-				<h3
+				<div
 					class="flex text-[0.9em] flex-col items-start sm:flex-row sm:items-center justify-between sm:gap-5 md:flex-col md:items-start md:gap-0 lg:flex-row lg:items-center"
 				>
 					<CardTitle title={`${experience.name}`} />
-				</h3>
+				</div>
 				<div class="row flex-wrap items-start m-b-2 gap-1 text-0.9em font-300">
 					{#each info as item (item.label)}
 						<Chip>
