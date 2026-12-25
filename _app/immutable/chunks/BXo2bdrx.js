@@ -1,0 +1,1 @@
+import{mt as e,t}from"./BINrwAl4.js";e();var n=t(`/`).replace(/\/$/,``);export{n as t};
