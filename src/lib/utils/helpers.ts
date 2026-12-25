@@ -4,22 +4,6 @@ import type { Item, Skill } from '$lib/types';
 
 dayjs.extend(duration);
 
-export const countMonths = (from: Date, to: Date = new Date()): number => {
-	let firstYear = 0;
-	let wholeYears = 0;
-	let newYear = 0;
-
-	if (to.getFullYear() !== from.getFullYear()) {
-		newYear = to.getMonth();
-		wholeYears = (to.getFullYear() - from.getFullYear() - 1) * 12;
-		firstYear = 12 - from.getMonth();
-	} else {
-		firstYear = to.getMonth() - from.getMonth();
-	}
-
-	return firstYear + wholeYears + newYear + 1;
-};
-
 export const getMonthName = (index: number): string => {
 	const monthNames = [
 		'January',
@@ -49,8 +33,8 @@ export function getTimeDiff(date1: Date, date2 = new Date(Date.now() + 1000 * 60
 
 	const duration = dayjs.duration(d2.diff(d1));
 
-	let n = 0;
-	let u = 'day';
+	let n: number;
+	let u: string;
 
 	if (duration.as('days') <= 7) {
 		u = 'day';
@@ -84,7 +68,7 @@ export function filterItemsByQuery<T extends ItemOrSkill>(
 }
 
 function doesQueryExistInItemOrAttributes(
-	item: any,
+	item: unknown,
 	query: string,
 	ignoredProperties: string[] = []
 ): boolean {
@@ -107,10 +91,10 @@ function doesQueryExistInItemOrAttributes(
 			];
 			return dateFormats.some((dateStr) => dateStr.includes(query));
 		} else {
-			return Object.keys(item).some(
-				(key) =>
+			return Object.entries(item).some(
+				([key, value]) =>
 					!ignoredProperties.includes(key) &&
-					doesQueryExistInItemOrAttributes(item[key], query, ignoredProperties)
+					doesQueryExistInItemOrAttributes(value, query, ignoredProperties)
 			);
 		}
 	} else {

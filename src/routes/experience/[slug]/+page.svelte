@@ -45,7 +45,7 @@
 						<CardDivider />
 					</div>
 					<div class="row-center flex-wrap text-[0.9em] text-[var(--tertiary-text)] m-b-2">
-						{#each data.experience.links as item}
+						{#each data.experience.links as item (item.to)}
 							<Chip href={item.to}>
 								<div class="row-center gap-2">
 									<UIcon icon="i-carbon-link" />
@@ -55,7 +55,7 @@
 						{/each}
 					</div>
 					<div class="row-center flex-wrap m-b-2">
-						{#each data.experience.skills as item}
+						{#each data.experience.skills as item (item.slug)}
 							<Chip
 								classes="inline-flex flex-row items-center justify-center"
 								href={`${base}/skills/${item.slug}`}
@@ -63,7 +63,7 @@
 								<CardLogo
 									src={getAssetURL(item.logo)}
 									alt={item.name}
-									radius={'0px'}
+									radius="0px"
 									size={15}
 									classes="mr-2"
 								/>

@@ -49,7 +49,7 @@
 						<CardDivider />
 					</div>
 					<div class="row-center flex-wrap text-[0.9em] text-[var(--tertiary-text)] m-b-2">
-						{#each data.project.links as item}
+						{#each data.project.links as item (item.to)}
 							<Chip href={item.to}>
 								<div class="row-center gap-2">
 									<UIcon icon="i-carbon-link" />
@@ -59,7 +59,7 @@
 						{/each}
 					</div>
 					<div class="row-center flex-wrap m-b-2">
-						{#each data.project.skills as item}
+						{#each data.project.skills as item (item.slug)}
 							<Chip
 								classes="inline-flex flex-row items-center justify-center"
 								href={`${base}/skills/${item.slug}`}
@@ -67,7 +67,7 @@
 								<CardLogo
 									src={getAssetURL(item.logo)}
 									alt={item.name}
-									radius={'0px'}
+									radius="0px"
 									size={15}
 									classes="mr-2"
 								/>
@@ -93,16 +93,15 @@
 				</div>
 				{#if screenshots.length > 0}
 					<div
-						class="px-10px grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 m-t-10 "
+						class="px-10px grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 m-t-10"
 					>
-						{#each screenshots as item, index}
+						{#each screenshots as item, index (item.src)}
 							<!-- svelte-ignore a11y-no-static-element-interactions -->
 							<div
 								class="col-center gap-3 overflow-hidden w-100% h-100% rounded-10px"
 								on:click={() => (screenIndex = index)}
 								on:keydown
 								on:keypress
-								on:keyup
 								on:keyup
 							>
 								<div

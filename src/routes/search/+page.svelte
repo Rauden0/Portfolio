@@ -21,14 +21,12 @@
 	};
 
 	let query = '';
-	let mounted = false;
 	let result: Array<SearchResultItem> = [];
 
 	onMount(() => {
 		let searchParams = new URLSearchParams(window.location.search);
 
 		query = searchParams.get('q') ?? '';
-		mounted = true;
 	});
 
 	$: {
@@ -83,7 +81,7 @@
 				</div>
 			{:else}
 				<div class="flex flex-row flex-wrap gap-1">
-					{#each result as item}
+					{#each result as item (item.to)}
 						<Chip href={`${base}/${item.to}`} classes="flex flex-row items-center gap-2">
 							<UIcon icon={item.icon} />
 							<span>{item.name}</span>

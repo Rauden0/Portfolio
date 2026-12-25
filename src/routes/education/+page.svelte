@@ -69,7 +69,7 @@
 									<p class="text-[0.95em] font-300 mb-2">{education.shortDescription}</p>
 								{/if}
 								<div class="row flex-wrap gap-1">
-									{#each education.subjects as subject}
+									{#each education.subjects as subject (subject)}
 										<Chip>{subject}</Chip>
 									{/each}
 								</div>

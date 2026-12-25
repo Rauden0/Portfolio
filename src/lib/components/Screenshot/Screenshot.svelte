@@ -17,7 +17,6 @@
 		on:keydown
 		on:keypress
 		on:keyup
-		on:keyup
 	>
 		<!-- svelte-ignore a11y-no-static-element-interactions -->
 		<div
@@ -25,7 +24,6 @@
 			on:click={(e) => e.stopPropagation()}
 			on:keydown
 			on:keypress
-			on:keyup
 			on:keyup
 		>
 			<div

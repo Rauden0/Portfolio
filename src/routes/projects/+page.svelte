@@ -72,10 +72,10 @@
 
 <SearchPage {title} on:search={onSearch}>
 	<div class="projects-filters">
-		{#each filters as tech}
-			<Chip active={tech.isSelected} classes={'text-0.8em'} on:click={() => onSelected(tech.slug)}
-				>{tech.name}</Chip
-			>
+		{#each filters as tech (tech.slug)}
+			<Chip active={tech.isSelected} classes="text-0.8em" on:click={() => onSelected(tech.slug)}>
+				{tech.name}
+			</Chip>
 		{/each}
 	</div>
 	{#if displayed.length === 0}
@@ -85,7 +85,7 @@
 		</div>
 	{:else}
 		<div class="projects-list mt-5">
-			{#each displayed as project}
+			{#each displayed as project (project.slug)}
 				<ProjectCard {project} />
 			{/each}
 		</div>

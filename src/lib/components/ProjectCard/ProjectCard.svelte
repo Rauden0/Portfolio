@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { countMonths, getMonthName, getTimeDiff } from '$lib/utils/helpers';
+	import { getMonthName, getTimeDiff } from '$lib/utils/helpers';
 	import Chip from '../Chip/Chip.svelte';
 	import Card from '../Card/Card.svelte';
 	import CardTitle from '../Card/CardTitle.svelte';
@@ -12,8 +12,6 @@
 	import { base } from '$lib/utils/base';
 
 	export let project: Project;
-	$: months = countMonths(project.period.from, project.period.to);
-	// $: period = `${months} month${months > 1 ? 's' : ''}`;
 	$: period = `${getTimeDiff(
 		project.period.from,
 		project.period.to ?? new Date(Date.now() + 1000 * 60 * 60 * 24)
@@ -25,11 +23,11 @@
 </script>
 
 <Card color={project.color} href={`${base}/projects/${project.slug}`}>
-	<CardLogo alt={project.name} src={getAssetURL(project.logo)} size={40} radius={'0'} />
+	<CardLogo alt={project.name} src={getAssetURL(project.logo)} size={40} radius="0" />
 	<div class="m-t-20px row justify-between items-center">
 		<CardTitle title={project.name} />
 		<div class="row">
-			{#each project.links as link}
+			{#each project.links as link (link.to)}
 				<CardLink label={link.label ?? ''} to={link.to} />
 			{/each}
 		</div>
@@ -56,7 +54,7 @@
 	</div>
 	<CardDivider />
 	<div class="row flex-wrap">
-		{#each project.skills as tech}
+		{#each project.skills as tech (tech.slug)}
 			<ChipIcon
 				logo={getAssetURL(tech.logo)}
 				name={tech.name}

@@ -21,6 +21,8 @@
 		if (window) {
 			const parsed = marked.parse(content);
 
+			// The container has no Svelte-managed children and the HTML is sanitized.
+			// eslint-disable-next-line svelte/no-dom-manipulating
 			container.innerHTML = sanitizer.sanitize(parsed);
 
 			Prism.highlightAllUnder(container);
