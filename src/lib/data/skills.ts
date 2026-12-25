@@ -128,6 +128,51 @@ export const items = [
     category: 'pro-lang'
   }),
   defineSkill({
+    slug: 'java',
+    color: '#e76f00',
+    description:
+      'I used Java with Spring Boot in a team project, Airport Manager, where we built REST services for managing airports, flights, airplanes, and crew.',
+    logo: Assets.Java,
+    name: 'Java',
+    category: 'pro-lang'
+  }),
+  defineSkill({
+    slug: 'springboot',
+    color: '#6db33f',
+    description:
+      'I used Spring Boot to build the services behind Airport Manager. They expose REST APIs, exchange events through Apache ActiveMQ, and are monitored with Prometheus and Grafana.',
+    logo: Assets.SpringBoot,
+    name: 'Spring Boot',
+    category: 'framework'
+  }),
+  defineSkill({
+    slug: 'dart',
+    color: '#0175c2',
+    description:
+      'I used Dart to write DM Companion, a Flutter app that helps Dungeon Masters manage campaigns, notes, and combat encounters.',
+    logo: Assets.Dart,
+    name: 'Dart',
+    category: 'pro-lang'
+  }),
+  defineSkill({
+    slug: 'flutter',
+    color: '#02569b',
+    description:
+      'I used Flutter to build DM Companion, a multi-platform app for managing campaigns, with an interface designed for quick access during a game.',
+    logo: Assets.Flutter,
+    name: 'Flutter',
+    category: 'framework'
+  }),
+  defineSkill({
+    slug: 'firebase',
+    color: '#ffca28',
+    description:
+      'I used Firebase in DM Companion, with Firebase Authentication for sign-in and Cloud Firestore as the database.',
+    logo: Assets.Firebase,
+    name: 'Firebase',
+    category: 'db'
+  }),
+  defineSkill({
     slug: 'python',
     color: '#3776ab',
     description:

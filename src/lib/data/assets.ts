@@ -8,7 +8,7 @@ const a = (light: string, dark?: string): Asset =>
 	dark ? { dark: gh(dark), light: gh(light) } : gh(light);
 
 const Assets = {
-	Godot: a('godot.svg'),
+	Godot: a('godot.png'),
 	AWS: a('aws.svg'),
 	Bootstrap: a('bootstrap.svg'),
 	C: a('c.svg'),
@@ -49,6 +49,7 @@ const Assets = {
 	Electron: a('electron.png'),
 	Flutter: a('flutter.svg'),
 	Java: a('java.png'),
+	SpringBoot: a('spring-boot.svg'),
 	AdonisJs: a('adonis.png'),
 	Android: a('android.png'),
 	Angular: a('angular.png'),
