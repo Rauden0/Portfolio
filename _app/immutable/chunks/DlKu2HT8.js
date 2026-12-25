@@ -1,0 +1,1 @@
+import{D as e,H as t,T as n,W as r,p,st as a}from"./CD4dyAsJ.js";import"./Xnv8wx4P.js";var o=r(`<img/>`);function s(r,s){let c=p(s,`src`,8),l=p(s,`alt`,8),u=p(s,`size`,8,50),d=p(s,`radius`,8,`15px`),f=p(s,`classes`,8,``);var i=o();a(()=>{e(i,1,`rounded-${d()} ${f()} aspect-square`),n(i,`src`,c()),n(i,`alt`,l()),n(i,`height`,u()),n(i,`width`,u())}),t(r,i)}export{s as t};
