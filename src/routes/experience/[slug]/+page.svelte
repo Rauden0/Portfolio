@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { base } from '$lib/utils/base';
 	import { getAssetURL } from '$lib/data/assets';
 	import { title } from '@data/experience';
 	import { getTimeDiff } from '$lib/utils';

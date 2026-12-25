@@ -3,7 +3,7 @@
 	import * as projects from '@data/projects';
 	import * as experiences from '@data/experience';
 
-	import { base } from '$app/paths';
+	import { base } from '$lib/utils/base';
 	import { getAssetURL } from '$lib/data/assets';
 
 	import type { Skill } from '$lib/types';

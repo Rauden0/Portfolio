@@ -12,7 +12,7 @@ Feel free to explore and hack the template to your needs if you feel like it.
 
 Before deploying to `GitHub Pages`:
 
-- make sure to change the `base` parameter in `svelte.config.js`.
+- make sure to change the `base` constant in `vite.config.ts`.
 - make sure to update the target branch of the `deploy.yml` file, it is set to build from `master` branch by default.
 - Allow `GitHub Pages` in your repo settings with correct permissions:
   - Permissions:
@@ -27,4 +27,4 @@ if you did all the above `CORRECTLY`, and no workflow was launched, try to push 
 
 ## Known issues:
 
-- Svelte no longer support `node 14`, use a newer version instead.
+- SvelteKit 3 requires Node 22.17 or newer.

@@ -9,7 +9,7 @@
 	import CardLogo from '../Card/CardLogo.svelte';
 	import type { Project } from '$lib/types';
 	import { getAssetURL } from '$lib/data/assets';
-	import { base } from '$app/paths';
+	import { base } from '$lib/utils/base';
 
 	export let project: Project;
 	$: months = countMonths(project.period.from, project.period.to);

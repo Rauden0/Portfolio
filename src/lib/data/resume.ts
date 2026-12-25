@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { base } from '$lib/utils/base';
 
 export const data = `${base}/resume.pdf`;
 

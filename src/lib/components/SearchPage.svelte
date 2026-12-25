@@ -2,9 +2,9 @@
 	import { createEventDispatcher, onMount } from 'svelte';
 	import CommonPage from './CommonPage.svelte';
 	import Input from './Input/Input.svelte';
-	import { browser } from '$app/environment';
-	import { page } from '$app/stores';
-	import { base } from '$app/paths';
+	import { browser } from '$app/env';
+	import { page } from '$app/state';
+	import { base } from '$lib/utils/base';
 
 	export let title = 'Title';
 	export let search = '';
@@ -32,7 +32,7 @@
 
 			window.history.replaceState(state, '', url);
 
-			if ($page.url.pathname.startsWith(`${base}/search`)) {
+			if (page.url.pathname.startsWith(`${base}/search`)) {
 				if (searchInput) {
 					searchInput.focus();
 				}

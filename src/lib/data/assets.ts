@@ -1,6 +1,6 @@
 import type { Asset } from '$lib/types';
 import { theme } from '$lib/stores/theme';
-import { base } from '$app/paths';
+import { base } from '$lib/utils/base';
 
 const gh = (file: string) => `${base}/logos/${file}`;
 
