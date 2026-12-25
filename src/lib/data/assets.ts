@@ -73,7 +73,7 @@ const Assets = {
 	Unocss: a('unocss.svg'),
 	Ruvy: a('ruvy.svg'),
 	Postcss: a('postcss.svg'),
-	Qt: a('qt.svg'),
+	Qt: a('qt.svg')
 };
 
 export default Assets;
