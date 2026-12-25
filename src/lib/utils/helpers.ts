@@ -89,7 +89,9 @@ function doesQueryExistInItemOrAttributes(
 	ignoredProperties: string[] = []
 ): boolean {
 	if (Array.isArray(item)) {
-		return item.some((subItem) => doesQueryExistInItemOrAttributes(subItem, query));
+		return item.some((subItem) =>
+			doesQueryExistInItemOrAttributes(subItem, query, ignoredProperties)
+		);
 	} else if (typeof item === 'object' && item !== null) {
 		if (item instanceof Date) {
 			const dateFormats = [
@@ -107,10 +109,12 @@ function doesQueryExistInItemOrAttributes(
 		} else {
 			return Object.keys(item).some(
 				(key) =>
-					!ignoredProperties.includes(key) && doesQueryExistInItemOrAttributes(item[key], query)
+					!ignoredProperties.includes(key) &&
+					doesQueryExistInItemOrAttributes(item[key], query, ignoredProperties)
 			);
 		}
 	} else {
+		if (item === undefined || item === null) return false;
 		return item.toString().toLowerCase().includes(query);
 	}
 }

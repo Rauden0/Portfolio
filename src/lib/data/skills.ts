@@ -9,7 +9,7 @@ const categories = [
 	defineSkillCategory({ name: 'Programming Languages', slug: 'pro-lang' }),
 	defineSkillCategory({ name: 'Frameworks', slug: 'framework' }),
 	defineSkillCategory({ name: 'Libraries', slug: 'library' }),
-	defineSkillCategory({ name: 'Langauges', slug: 'lang' }),
+	defineSkillCategory({ name: 'Languages', slug: 'lang' }),
 	defineSkillCategory({ name: 'Databases', slug: 'db' }),
 	defineSkillCategory({ name: 'ORMs', slug: 'orm' }),
 	defineSkillCategory({ name: 'DevOps', slug: 'devops' }),
@@ -102,7 +102,7 @@ export const items = [
 		slug: 'rust',
 		color: 'orange',
 		description:
-			'I used Rust while building Colonist, a multiplayer board game clone for a university course. The backend runs on Actix-web with PostgreSQL, and the frontend compiles to WebAssembly via Yew. Rust ownership and type system helped keep shared game logic safe across the server and client crates.',
+			'I used Rust while building Colonist, a multiplayer board game clone for a university course. The backend runs on Actix-web with PostgreSQL, and the frontend compiles to WebAssembly via Leptos. Rust ownership and type system helped keep shared game logic safe across the server and client crates.',
 		logo: Assets.Rust,
 		name: 'Rust',
 		category: 'pro-lang'

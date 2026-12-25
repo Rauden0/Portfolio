@@ -66,6 +66,8 @@
 
 	onMount(() => {
 		toggle(true);
+
+		return () => clearTimeout(timeout as number);
 	});
 </script>
 
