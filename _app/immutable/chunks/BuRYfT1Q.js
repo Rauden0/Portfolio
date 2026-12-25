@@ -1,0 +1,1 @@
+import{$ as e,D as u,J as n,it as r,mt as i,p,pt as l,rt as s,v as c}from"./awXtJBR5.js";import"./DdhcMxoK.js";import{o,t}from"./NLBNEz6b.js";function d(d,f){i(f,!1);let a=p(f,`title`,8);c(),u(`17m7hkp`,u=>{r(e=>{n.title=e??``},[()=>(e(o),e(a()),e(t),s(()=>o(a(),t)))])}),l()}export{d as t};

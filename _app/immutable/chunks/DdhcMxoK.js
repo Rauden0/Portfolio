@@ -1,0 +1,1 @@
+import{ht as e,t}from"./awXtJBR5.js";e();var n=t(`/`).replace(/\/$/,``);export{n as t};

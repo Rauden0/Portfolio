@@ -1,1 +1,0 @@
-import{B as e,H as t}from"./BINrwAl4.js";import"./BXo2bdrx.js";var n=t(`<div class="bg-[var(--border)] h-1px m-y-10px"></div>`);function r(t){var r=n();e(t,r)}export{r as t};

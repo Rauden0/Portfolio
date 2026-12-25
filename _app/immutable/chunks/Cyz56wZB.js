@@ -1,6 +1,0 @@
-import{n}from"./BLXQ4ufn.js";import{a}from"./CQWikmpJ.js";import{t}from"./CT_Eg5SW.js";import{t as r}from"./kni1WqCc.js";var i=n({items:()=>e,title:()=>o}),e=[{slug:`python-developer-dev777`,company:`Development777`,description:`I work as a Python developer building high-throughput backend microservices and data pipelines.
-
-- Engineered a microservices architecture with Python, Flask, and FastAPI to resolve system bottlenecks and improve API performance.
-- Integrated RabbitMQ for asynchronous data processing so the system stays stable under high load.
-- Designed a scalable persistence strategy with PostgreSQL, MongoDB, and TimescaleDB partitioning to speed up time-series queries.
-- Containerized microservices with Docker to streamline CI/CD delivery and local development environments.`,contract:r.FullTime,type:`Software Development`,location:`Brno, Czechia`,period:{from:new Date(2024,8,1)},skills:t(`python`,`fastapi`,`flask`,`rabbitmq`,`docker`,`postgresql`,`mongodb`),name:`Python Developer`,color:`#3776ab`,links:[{to:`https://development777.cz`,label:`Company`}],logo:a.Python,shortDescription:`Building high-throughput Python microservices, async pipelines, and hybrid database backends.`}],o=`Experience`;export{e as n,o as r,i as t};
